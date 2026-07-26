@@ -35,68 +35,69 @@ function Login() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100 flex items-center justify-center px-4">
-            <div className="bg-white w-full max-w-md rounded-2xl shadow-xl p-8">
-
-                {/* Header */}
-                <div className="mb-6 text-center">
-                    <div className="inline-flex items-center justify-center w-14 h-14 bg-indigo-100 rounded-full mb-3">
-                        <svg className="w-7 h-7 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                        </svg>
-                    </div>
-                    <h2 className="text-2xl font-bold text-gray-800">Welcome Back</h2>
-                    <p className="text-gray-500 text-sm mt-1">Login to start chatting</p>
+        <div className="auth-page">
+            <div className="auth-panel">
+                <div className="auth-illustration">
+                    <div className="auth-badge">Private & fast</div>
+                    <h2>Welcome back</h2>
+                    <p>Sign in to continue your conversations with a sleek, secure experience.</p>
+                    <ul>
+                        <li>Instant message delivery</li>
+                        <li>Encrypted and trusted</li>
+                        <li>Built for modern teams</li>
+                    </ul>
                 </div>
 
-                {error && (
-                    <div className="mb-4 bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3 rounded-lg">
-                        {error}
-                    </div>
-                )}
-
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-1">Email</label>
-                        <input
-                            type="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            placeholder="Enter your email"
-                            required
-                            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition"
-                        />
+                <div className="auth-card">
+                    <div className="auth-card__header">
+                        <div className="auth-icon">🔐</div>
+                        <h2>Login</h2>
+                        <p>Access your account</p>
                     </div>
 
-                    <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-1">Password</label>
-                        <input
-                            type="password"
-                            name="password"
-                            value={formData.password}
-                            onChange={handleChange}
-                            placeholder="Enter your password"
-                            required
-                            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition"
-                        />
-                    </div>
+                    {error && <div className="auth-error">{error}</div>}
 
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-semibold rounded-lg transition text-sm mt-2"
-                    >
-                        {loading ? "Logging in..." : "Login"}
-                    </button>
-                </form>
+                    <form onSubmit={handleSubmit} className="auth-form">
+                        <div className="auth-form__group">
+                            <label className="auth-label" htmlFor="email">Email</label>
+                            <input
+                                id="email"
+                                type="email"
+                                name="email"
+                                value={formData.email}
+                                onChange={handleChange}
+                                placeholder="Enter your email"
+                                required
+                                className="auth-input"
+                            />
+                        </div>
 
-                <p className="text-center text-sm text-gray-500 mt-5">
-                    Don&apos;t have an account?{" "}
-                    <Link to="/register" className="text-indigo-600 font-semibold hover:underline">
-                        Register
-                    </Link>
-                </p>
+                        <div className="auth-form__group">
+                            <label className="auth-label" htmlFor="password">Password</label>
+                            <input
+                                id="password"
+                                type="password"
+                                name="password"
+                                value={formData.password}
+                                onChange={handleChange}
+                                placeholder="Enter your password"
+                                required
+                                className="auth-input"
+                            />
+                        </div>
+
+                        <button type="submit" disabled={loading} className="auth-button">
+                            {loading ? "Signing in..." : "Login"}
+                        </button>
+                    </form>
+
+                    <p className="auth-link-row">
+                        Don&apos;t have an account?{' '}
+                        <Link to="/register" className="auth-link">
+                            Register
+                        </Link>
+                    </p>
+                </div>
             </div>
         </div>
     );

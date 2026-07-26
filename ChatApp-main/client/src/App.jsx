@@ -28,11 +28,11 @@ function App() {
                             ✦
                         </span>
                         <div>
-                            <h1>Telegram</h1>
-                            <p>Fast, secure conversations</p>
+                            <h1>Nova Chat</h1>
+                            <p>Secure, polished conversations</p>
                         </div>
                     </div>
-                    <div className="telegram-topbar__status">Live now</div>
+                    <div className="telegram-topbar__status">Online • Secure</div>
                 </header>
 
                 <div className="telegram-router">
