@@ -1,1 +1,90 @@
-/* Tailwind handles all styling */
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(90, 156, 255, 0.3), transparent 30%),
+    linear-gradient(135deg, #f4f8ff 0%, #eaf2ff 100%);
+  color: #0f172a;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.telegram-app-shell {
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.telegram-app-frame {
+  width: min(1180px, 100%);
+  min-height: calc(100vh - 48px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.telegram-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: linear-gradient(90deg, #2f6fe5 0%, #4b8cff 100%);
+  color: white;
+}
+
+.telegram-topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.telegram-topbar__logo {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.telegram-topbar__brand h1 {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.telegram-topbar__brand p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.88;
+}
+
+.telegram-topbar__status {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.telegram-router {
+  flex: 1;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+}
+
+.telegram-router > * {
+  height: 100%;
+}
+

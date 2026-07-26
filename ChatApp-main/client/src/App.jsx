@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Users from "./pages/Users";
 import Chat from "./pages/Chat";
 import { useAuth } from "./context/AuthContext";
+import "./App.css";
 
 // Redirects to /login if no token in context
 function ProtectedRoute({ children }) {
@@ -19,34 +20,53 @@ function PublicRoute({ children }) {
 
 function App() {
     return (
-        <BrowserRouter>
-            <Routes>
-                {/* Root → users list if logged in, else login */}
-                <Route path="/" element={<Navigate to="/users" replace />} />
+        <div className="telegram-app-shell">
+            <div className="telegram-app-frame">
+                <header className="telegram-topbar">
+                    <div className="telegram-topbar__brand">
+                        <span className="telegram-topbar__logo" aria-hidden="true">
+                            ✦
+                        </span>
+                        <div>
+                            <h1>Telegram</h1>
+                            <p>Fast, secure conversations</p>
+                        </div>
+                    </div>
+                    <div className="telegram-topbar__status">Live now</div>
+                </header>
 
-                {/* Public routes — redirect away if already logged in */}
-                <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
-                <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
+                <div className="telegram-router">
+                    <BrowserRouter>
+                        <Routes>
+                            {/* Root → users list if logged in, else login */}
+                            <Route path="/" element={<Navigate to="/users" replace />} />
 
-                {/* Protected routes */}
-                <Route
-                    path="/users"
-                    element={
-                        <ProtectedRoute>
-                            <Users />
-                        </ProtectedRoute>
-                    }
-                />
-                <Route
-                    path="/chat/:userId"
-                    element={
-                        <ProtectedRoute>
-                            <Chat />
-                        </ProtectedRoute>
-                    }
-                />
-            </Routes>
-        </BrowserRouter>
+                            {/* Public routes — redirect away if already logged in */}
+                            <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
+                            <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
+
+                            {/* Protected routes */}
+                            <Route
+                                path="/users"
+                                element={
+                                    <ProtectedRoute>
+                                        <Users />
+                                    </ProtectedRoute>
+                                }
+                            />
+                            <Route
+                                path="/chat/:userId"
+                                element={
+                                    <ProtectedRoute>
+                                        <Chat />
+                                    </ProtectedRoute>
+                                }
+                            />
+                        </Routes>
+                    </BrowserRouter>
+                </div>
+            </div>
+        </div>
     );
 }
 
